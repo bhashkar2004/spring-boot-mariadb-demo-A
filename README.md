@@ -1,77 +1,17 @@
-# Spring Boot + MariaDB CRUD Demo
+# Employee Management
 
-A small Maven Spring Boot application with one JPA entity (`Employee`) and REST CRUD APIs.
+Reusable Spring Boot module packaged as a Maven JAR for the `modulith-parent` application.
 
-## Requirements
+## Domain
+- Entity: `Employee`
+- MariaDB table: `employees`
+- REST base path: `/api/employees`
+- CRUD operations: `POST`, `GET`, `GET /{id}`, `PUT /{id}`, `DELETE /{id}`
+- Java: 21; Spring Boot dependency baseline: 3.5.9
 
-- JDK 21 or later
-- Maven 3.6.3 or later
-- MariaDB Server
-
-## 1. Create the database
-
-Log in to MariaDB and run:
-
-```sql
-CREATE DATABASE spring_demo;
-```
-
-## 2. Configure the connection
-
-Update `src/main/resources/application.properties`:
-
-```properties
-spring.datasource.url=jdbc:mariadb://localhost:3306/spring_demo
-spring.datasource.username=root
-spring.datasource.password=YOUR_MARIADB_PASSWORD
-```
-
-Use your actual MariaDB username and password.
-
-## 3. Build and run
-
+## Build
 ```bash
-mvn clean compile
-mvn spring-boot:run
+mvn clean install
 ```
 
-Or package and run:
-
-```bash
-mvn clean package
-java -jar target/spring-boot-mariadb-demo-0.0.1-SNAPSHOT.jar
-```
-
-Hibernate creates/updates the `employees` table automatically because `spring.jpa.hibernate.ddl-auto=update` is configured.
-
-## REST endpoints
-
-Base URL: `http://localhost:8080/api/employees`
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/employees` | Create employee |
-| GET | `/api/employees` | List employees |
-| GET | `/api/employees/{id}` | Get employee |
-| PUT | `/api/employees/{id}` | Update employee |
-| DELETE | `/api/employees/{id}` | Delete employee |
-
-### Create employee example
-
-```bash
-curl -X POST http://localhost:8080/api/employees \
-  -H 'Content-Type: application/json' \
-  -d '{"name":"Alex","email":"alex@example.com"}'
-```
-
-### List employees
-
-```bash
-curl http://localhost:8080/api/employees
-```
-
-## Notes
-
-- The project uses Spring Boot 3.5.9, Spring Data JPA, and the MariaDB JDBC driver.
-- `ddl-auto=update` is convenient for a demo. For production, use a migration tool such as Flyway or Liquibase and manage schema changes explicitly.
-- Do not commit real database passwords to Git.
+This repository intentionally has no `@SpringBootApplication` main class and no datasource configuration. The parent application owns application startup, component scanning, entity/repository scanning, and database configuration.
